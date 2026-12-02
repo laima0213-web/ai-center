@@ -1,0 +1,53 @@
+# 은혜님 AI 비서실 (ai-center)
+
+은혜님의 **AI 전문 비서실** — 방 그림 위에서 비서를 누르면 우리 집 조건이 담긴 한글 질문이 준비되고,
+제미나이·챗GPT로 바로 보내거나 키링·부이에 붙여넣을 수 있는 단독 PWA입니다.
+
+주소: https://laima0213-web.github.io/ai-center/
+
+## 구성
+
+| 위치 | 내용 |
+| --- | --- |
+| 뒷전광판 | `은혜님 AI 비서실 · 오늘 현황` — 대기·진행·완료 카운트, 빠른 메모 1줄, `＋ 할 일 추가` |
+| 방 안의 핀 5명 | 💚 하핑 비서실장(초록) · 🍳 식단·냉장고(노랑) · 📚 공부·독서(주황) · ✍️ 클립·글쓰기(보라) · 🔍 생활·검색(하늘) |
+| 하단 독바 | 🏠 홈 · 🍳 식단 · 📚 공부 · ✍️ 글쓰기 · 🔍 검색 · 💚 하핑 |
+| 전문 비서 시트 | 자주 쓰는 질문 3개 + 직접 입력 → 제미나이 열기 · 챗GPT 열기 · 키링용 복사 · 부이용 복사 |
+| 💬 비서 톡방 | 하단 독바 `톡방` — 무료 Gemini API 키를 넣으면 비서들이 앱 안에서 바로 대답. 전체(회의)/식단/공부/글쓰기/검색, 수다모드 ON/OFF |
+| 하핑 시트 | 할 일 관리(대기/진행/완료) + 우리 앱 바로가기 6개 |
+
+## 저장
+
+- 할 일: `localStorage` `ai-center.tasks.v1`
+- 빠른 메모: `localStorage` `ai-center.memo.v1`
+- 톡방 대화: `localStorage` `ai-center.chat.v1` (최근 120개)
+- 톡방 설정: `ai-center.chatwho.v1` · `ai-center.chatmode.v1`
+- **Gemini API 키: `localStorage` `ai_center_gemini_key`** — 이 폰 브라우저에만 저장. 코드·저장소·Firebase 어디에도 올리지 않는다.
+
+서버 없는 정적 앱이라 기록은 쓰는 폰에만 저장됩니다.
+
+## 💬 비서 톡방 (무료 Gemini)
+
+1. 오른쪽 위 `⚙️ API 키` → [aistudio.google.com/apikey](https://aistudio.google.com/apikey) 에서 만든 무료 키(`AIza…`)를 붙여넣고 저장
+2. 독바 `💬 톡방`에서 담당 비서(전체·식단·공부·글쓰기·검색)를 고르고 물어보면 답이 온다
+3. `수다모드 ON` + `전체(회의)`면 질문에 맞는 담당 비서가 답하고 다른 비서 1~2명이 짧게 거든다(한 번의 호출로 JSON 응답)
+4. 모델은 `gemini-2.5-flash` → 실패하면 `gemini-2.0-flash` 로 자동 폴백
+
+키가 없어도 앱은 그대로 쓸 수 있다 — 질문 복사 + 제미나이/챗GPT 열기, 키가 없으면 톡방에 안내 배너가 뜬다.
+
+## 파일
+
+```
+index.html      화면
+styles.css      디자인 (온글잎 류뚱체 120%)
+app.js          현황판·시트·질문 복사·할 일·톡방(Gemini)
+manifest.json   PWA 설정
+sw.js           오프라인 캐시 (ai-center-v1)
+assets/bg.png   방 배경 그림
+assets/Ownglyph_ryuttung-Rg.woff2   글씨체(오프라인용, CDN 대체)
+icon-*.png      홈 화면 아이콘
+```
+
+## 고칠 때
+
+`styles.css`·`app.js`를 고친 뒤 `?v=` 숫자를 올려 주세요. 서비스워커 캐시는 `ai-center-v2`처럼 함께 올립니다.
