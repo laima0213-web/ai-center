@@ -1,10 +1,11 @@
 /* 은혜님 AI 비서실 — 오프라인 껍데기 캐시 */
-var CACHE = 'ai-center-v3';
+var CACHE = 'ai-center-v4';
 var SHELL = [
   './',
   'index.html',
   'styles.css',
   'app.js',
+  'font-pref.js',
   'manifest.json',
   'assets/bg.png',
   'fonts/KyoboHandwriting2019.woff',
