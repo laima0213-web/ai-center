@@ -1,12 +1,11 @@
 /* 은혜님 AI 비서실 — styles */
 @font-face {
-  font-family: 'Ownglyph_ryuttung-Rg';
-  src: url('assets/Ownglyph_ryuttung-Rg.woff2') format('woff2'),
-       url('https://cdn.jsdelivr.net/gh/projectnoonnu/2405-2@1.0/Ownglyph_ryuttung-Rg.woff2') format('woff2');
+  font-family: 'KyoboHandwriting2019';
+  src: url('fonts/KyoboHandwriting2019.woff') format('woff');
   font-weight: normal;
   font-style: normal;
   font-display: swap;
-  size-adjust: 120%;
+  size-adjust: 105%;
 }
 
 :root {
@@ -18,7 +17,7 @@
   --green: #0b7a5c;
   --green-deep: #075c46;
   --dock-h: 64px;
-  --font: 'Ownglyph_ryuttung-Rg', 'Noto Sans KR', system-ui, -apple-system, 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif;
+  --font: 'KyoboHandwriting2019', 'Noto Sans KR', system-ui, -apple-system, 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif;
 }
 
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }

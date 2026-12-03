@@ -1,5 +1,5 @@
 /* 은혜님 AI 비서실 — 오프라인 껍데기 캐시 */
-var CACHE = 'ai-center-v1';
+var CACHE = 'ai-center-v2';
 var SHELL = [
   './',
   'index.html',
@@ -7,7 +7,7 @@ var SHELL = [
   'app.js',
   'manifest.json',
   'assets/bg.png',
-  'assets/Ownglyph_ryuttung-Rg.woff2',
+  'fonts/KyoboHandwriting2019.woff',
   'icon-192.png',
   'icon-512.png',
   'icon-180.png',
