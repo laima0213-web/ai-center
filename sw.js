@@ -1,5 +1,5 @@
 /* 은혜님 AI 비서실 — 오프라인 껍데기 캐시 */
-var CACHE = 'ai-center-v5';
+var CACHE = 'ai-center-v6';
 var SHELL = [
   './',
   'index.html',

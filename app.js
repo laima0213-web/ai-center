@@ -926,7 +926,7 @@
   if (keySave) keySave.addEventListener('click', function () {
     var k = keyFromInput();
     if (!k) { setKeyState('키를 붙여넣어 주세요.', 'err'); return; }
-    if (k.length < 20 || k.indexOf('AIza') !== 0) { setKeyState('AIza…로 시작하는 키인지 확인해 주세요.', 'err'); return; }
+    if (k.length < 20 || (k.indexOf('AIza') !== 0 && k.indexOf('AQ.') !== 0)) { setKeyState('AIza… 또는 AQ.…로 시작하는 키인지 확인해 주세요.', 'err'); return; }
     lsSet(LS_KEY, k);
     setKeyState('저장했어요: ' + maskKey(k) + ' — 이제 비서들이 대답해요!', 'ok');
     keyBanner();
