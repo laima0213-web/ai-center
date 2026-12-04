@@ -56,9 +56,9 @@ body {
   position: relative;
   width: 100%;
   max-width: 560px;
-  width: min(100%, calc((100vh - 104px) * 0.5628));
-  width: min(100%, calc((100dvh - 104px) * 0.5628));
-  aspect-ratio: 941 / 1672;
+  width: min(100%, calc((100vh - 104px) * 0.5625));
+  width: min(100%, calc((100dvh - 104px) * 0.5625));
+  aspect-ratio: 1152 / 2048;
   container-type: inline-size;
   -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 3.2%, #000 95.5%, transparent 100%);
   mask-image: linear-gradient(to bottom, transparent 0, #000 3.2%, #000 95.5%, transparent 100%);
@@ -74,126 +74,136 @@ body {
   pointer-events: none;
 }
 
-/* ===================== 뒷전광판 ===================== */
+/* ===================== 상단 HUD 카드 (그림 위 크림색 여백) ===================== */
 .board {
   position: absolute;
-  left: 20.4%;
-  top: 10.4%;
-  width: 59.2%;
-  height: 20.6%;
+  left: 4%;
+  top: 1.2%;
+  width: 92%;
+  height: 9%;
   display: flex;
   flex-direction: column;
-  gap: 2.2cqw;
-  padding: 2.6cqw 2.6cqw 2.4cqw;
-  border-radius: 3.4cqw;
-  color: #eef6ff;
+  justify-content: center;
+  gap: 1.1cqw;
+  padding: 1.5cqw 2.2cqw;
+  border-radius: 2.6cqw;
+  color: #5b4a38;
   background:
-    linear-gradient(180deg, rgba(11, 28, 60, 0.60) 0%, rgba(8, 22, 50, 0.74) 100%);
-  border: 1px solid rgba(150, 214, 255, 0.30);
+    linear-gradient(180deg, rgba(255, 253, 247, 0.95) 0%, rgba(255, 247, 235, 0.93) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.95);
   box-shadow:
-    0 0 0 1px rgba(2, 10, 26, 0.35),
-    0 8px 22px rgba(3, 10, 26, 0.38),
-    0 0 20px rgba(90, 170, 255, 0.13) inset;
-  -webkit-backdrop-filter: blur(7px) saturate(1.15);
-  backdrop-filter: blur(7px) saturate(1.15);
+    0 1px 0 rgba(255, 255, 255, 0.9) inset,
+    0 3px 10px rgba(120, 88, 52, 0.15);
+  -webkit-backdrop-filter: blur(6px) saturate(1.1);
+  backdrop-filter: blur(6px) saturate(1.1);
   overflow: hidden;
   cursor: pointer;
 }
 
-.board::after {           /* 유리 반사 */
+.board::after {           /* 위쪽 유리 반사 */
   content: '';
   position: absolute;
   inset: 0 0 auto 0;
-  height: 42%;
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.13), rgba(255, 255, 255, 0));
+  height: 46%;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0));
   pointer-events: none;
 }
 
+.b-top {
+  display: flex;
+  align-items: center;
+  gap: 1.6cqw;
+  position: relative;
+  z-index: 1;
+}
+
 .b-title {
-  font-size: 3.05cqw;
-  line-height: 1.2;
-  letter-spacing: -0.01em;
-  color: #f2f9ff;
-  text-shadow: 0 1px 2px rgba(0, 8, 24, 0.55);
+  flex: 1 1 auto;
+  min-width: 0;
+  font-size: 2.8cqw;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: #4c3a28;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+}
+
+.b-chips {
+  flex: 0 0 auto;
+  display: flex;
+  gap: 0.9cqw;
+}
+
+.bchip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5cqw;
+  padding: 0.85cqw 1.4cqw;
+  border-radius: 999px;
+  border: 1px solid #f0e3cd;
+  font-family: inherit;
+  font-size: 2.3cqw;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  color: #8d7962;
+  background: #fbf5ea;
+}
+.bchip b {
+  font-weight: normal;
+  font-size: 2.5cqw;
+}
+.bchip.wait  { color: #96700f; border-color: #f3e0b0; background: #fff3d6; }
+.bchip.doing { color: #1f5f97; border-color: #cfe4fa; background: #e9f3ff; }
+.bchip.done  { color: #17815a; border-color: #c6ecd9; background: #e8f9f0; }
+.bchip:active { transform: scale(0.97); }
+
+.b-bot {
+  display: flex;
+  align-items: center;
+  gap: 1.3cqw;
   position: relative;
   z-index: 1;
+}
+
+.b-memo {
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 5.8cqw;
+  border-radius: 999px;
+  border: 1px solid #eddfc9;
+  background: #fffdf8;
+  color: #5b4a38;
+  font-family: inherit;
+  font-size: 2.45cqw;
+  letter-spacing: -0.02em;
+  padding: 0 2.2cqw;
+  -webkit-user-select: text;
+  user-select: text;
+}
+.b-memo::placeholder { color: #b9a78f; }
+.b-memo:focus {
+  outline: none;
+  border-color: #9adcc2;
+  background: #fff;
+  box-shadow: 0 0 0 2px rgba(25, 180, 137, 0.12);
 }
 
 .b-addbtn {
   flex: 0 0 auto;
-  width: 100%;
-  padding: 1.35cqw 0 1.6cqw;
-  border-radius: 2.4cqw;
-  border: 1px solid rgba(150, 240, 205, 0.55);
-  background: linear-gradient(180deg, rgba(30, 170, 130, 0.55), rgba(10, 110, 86, 0.62));
-  color: #effff8;
-  font-family: inherit;
-  font-size: 2.72cqw;
-  line-height: 1.1;
-  letter-spacing: -0.01em;
-  box-shadow: 0 0 12px rgba(60, 220, 175, 0.22) inset;
-  position: relative;
-  z-index: 1;
-}
-.b-addbtn:active { transform: scale(0.98); background: rgba(16, 130, 100, 0.7); }
-
-.b-chips {
-  display: flex;
-  gap: 1.2cqw;
-  position: relative;
-  z-index: 1;
-}
-
-.bchip {
-  flex: 1 1 0;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.8cqw;
-  padding: 1.35cqw 0.6cqw;
+  height: 5.8cqw;
+  padding: 0 2.3cqw;
   border-radius: 999px;
-  border: 1px solid rgba(255, 255, 255, 0.16);
+  border: 1px solid #0f8a66;
+  background: linear-gradient(180deg, #1cb98c 0%, #0d916b 100%);
+  color: #f2fffa;
   font-family: inherit;
-  font-size: 2.6cqw;
+  font-size: 2.4cqw;
   line-height: 1;
-  color: #e7f2ff;
-  background: rgba(255, 255, 255, 0.08);
+  letter-spacing: -0.02em;
+  box-shadow: 0 2px 5px rgba(13, 110, 82, 0.28);
 }
-.bchip b {
-  font-weight: normal;
-  font-size: 2.9cqw;
-}
-.bchip.wait  { color: #ffe3a8; border-color: rgba(255, 208, 128, 0.34); background: rgba(255, 190, 90, 0.13); }
-.bchip.doing { color: #b9dcff; border-color: rgba(140, 196, 255, 0.34); background: rgba(96, 160, 255, 0.14); }
-.bchip.done  { color: #b1f0cd; border-color: rgba(120, 226, 170, 0.34); background: rgba(70, 200, 140, 0.14); }
-.bchip:active { transform: scale(0.97); }
-
-.b-memo {
-  flex: 1 1 auto;
-  min-height: 6.6cqw;
-  width: 100%;
-  border-radius: 2.4cqw;
-  border: 1px solid rgba(180, 226, 255, 0.20);
-  background: rgba(255, 255, 255, 0.09);
-  color: #f4fbff;
-  font-family: inherit;
-  font-size: 2.72cqw;
-  letter-spacing: -0.01em;
-  padding: 0 2.2cqw;
-  position: relative;
-  z-index: 1;
-  -webkit-user-select: text;
-  user-select: text;
-}
-.b-memo::placeholder { color: rgba(212, 233, 255, 0.60); }
-.b-memo:focus {
-  outline: none;
-  border-color: rgba(150, 232, 205, 0.55);
-  background: rgba(255, 255, 255, 0.14);
-}
+.b-addbtn:active { transform: scale(0.97); }
 
 /* ===================== 비서 핀 ===================== */
 .pin {
@@ -206,7 +216,7 @@ body {
   border-radius: 999px;
   border: 1.4px solid rgba(255, 255, 255, 0.92);
   font-family: inherit;
-  font-size: 2.92cqw;
+  font-size: 2.75cqw;
   line-height: 1;
   letter-spacing: -0.02em;
   white-space: nowrap;
@@ -216,18 +226,19 @@ body {
 }
 .pin:active { transform: translate(-50%, -50%) scale(0.94); }
 
-.pin-food  { left: 12.4%; top: 34.6%; background: linear-gradient(180deg, #ffe487, #ffd25c); }
-.pin-study { left: 85.2%; top: 35.3%; background: linear-gradient(180deg, #ffc08a, #ffa15c); color: #4a2200; }
-.pin-write { left: 22.5%; top: 73.6%; background: linear-gradient(180deg, #d5bcff, #bd9cff); color: #2e1a55; }
-.pin-life  { left: 79.5%; top: 73.6%; background: linear-gradient(180deg, #a8ddff, #85c9f7); color: #04304a; }
+.pin-food  { left: 43.5%; top: 36.6%; background: linear-gradient(180deg, #ffe487, #ffd25c); }
+.pin-study { left: 28%;   top: 44.2%; background: linear-gradient(180deg, #ffc08a, #ffa15c); color: #4a2200; }
+.pin-write { left: 63.8%; top: 55.3%; background: linear-gradient(180deg, #d5bcff, #bd9cff); color: #2e1a55; }
+.pin-life  { left: 80.5%; top: 43.2%; background: linear-gradient(180deg, #a8ddff, #85c9f7); color: #04304a; }
+.pin-cue   { left: 44.8%; top: 62.3%; background: linear-gradient(180deg, #4d8cf7, #2461d8); color: #f3f8ff; border-color: #d5e4ff; }
 .pin-haping {
-  left: 50%;
-  top: 51.4%;
+  left: 78%;
+  top: 36.8%;
   background: linear-gradient(180deg, #12a97c, #087055);
   color: #f2fffa;
   border-color: #b9f4dc;
-  font-size: 3.02cqw;
-  padding: 1.65cqw 2.6cqw;
+  font-size: 2.85cqw;
+  padding: 1.35cqw 2.3cqw;
   box-shadow:
     0 0 0 1.5px rgba(10, 90, 70, 0.35),
     0 0 14px rgba(40, 220, 170, 0.45),
@@ -236,9 +247,11 @@ body {
 
 /* 핀 살짝 떠 있는 느낌 */
 .pin { animation: floatpin 5.5s ease-in-out infinite; }
-.pin-study { animation-delay: -1.2s; }
+.pin-food  { animation-delay: -0.6s; }
+.pin-study { animation-delay: -1.8s; }
 .pin-write { animation-delay: -2.4s; }
 .pin-life  { animation-delay: -3.6s; }
+.pin-cue   { animation-delay: -4.4s; }
 .pin-haping { animation-duration: 6.5s; }
 @keyframes floatpin {
   0%, 100% { margin-top: 0; }
@@ -516,7 +529,10 @@ body {
 .btn:active { transform: scale(0.975); }
 .btn.gem { background: #e9f0fe; border-color: #d2e0fb; color: #1b52b0; }
 .btn.gpt { background: #e8f5ec; border-color: #cde7d6; color: #1b6b3c; }
+.btn.cue { background: #e6eeff; border-color: #ccdcfb; color: #1d4ed8; }
 .btn.ghost { background: #fffdf8; border-color: #e7dccb; color: #6a5945; }
+.ai-row.three { grid-template-columns: repeat(3, 1fr); }
+.ai-row.three .btn { font-size: 11.6px; padding: 11px 4px; gap: 4px; }
 
 .s-note {
   margin: 10px 2px 0;

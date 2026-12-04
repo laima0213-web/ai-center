@@ -1,7 +1,7 @@
 {
   "name": "은혜님 AI 비서실",
   "short_name": "AI 비서실",
-  "description": "우리 집 맞춤 질문을 복사해 제미나이·챗GPT로 바로 보내는 AI 전문 비서실",
+  "description": "우리 집 맞춤 질문을 복사해 제미나이·챗GPT·Cue로 바로 보내는 AI 전문 비서실",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

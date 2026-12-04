@@ -65,12 +65,26 @@
         { t: '양산 주말 실내 나들이 3곳',
           q: '경남 양산에서 가족 4명(어른 2, 초5·초2)이 주말에 갈 만한 실내 체험 장소 3곳을 추천해 줘. 주차가 편한 곳으로.' }
       ]
+    },
+    cue: {
+      emoji: '💙', name: 'Cue · 빠른검색 비서', role: '실시간 검색 · 장소 · 최저가 · 예약 연결',
+      tint: '#e6efff', accent: '#1d4ed8',
+      placeholder: '예) 양산에서 주말에 애들 데리고 갈 실내 체험 3곳 찾아줘',
+      presets: [
+        { t: '주말 실내 나들이 3곳 (영업시간·주차)',
+          q: '경남 양산·부산 근교에서 초5·초2 아이와 주말에 갈 만한 실내 체험 장소 3곳을 찾아줘. 이번 주 토요일 영업시간, 입장료, 주차 가능 여부까지 같이 알려 줘.' },
+        { t: '이번 주 장보기 최저가 비교',
+          q: '이번 주 장보기 목록이야: 돼지고기 1kg, 계란 30구, 우유 2L, 김치 1kg, 사과 1봉. 네이버에서 지금 가장 싼 상품으로 찾아서 배송비 포함 총액 순으로 비교해 줘.' },
+        { t: '오늘 받을 수 있는 아이 해열제',
+          q: '초2 아이 해열제(아세트아미노펜 시럽)를 오늘 바로 받을 수 있는 곳을 찾아줘. 가격과 도착 예정 시간을 같이 알려 줘.' }
+      ]
     }
   };
 
   var AI_URL = {
     gemini: 'https://gemini.google.com/app',
-    chatgpt: 'https://chatgpt.com/'
+    chatgpt: 'https://chatgpt.com/',
+    cue: 'https://cue.im/'
   };
 
   var APPS = [
@@ -213,15 +227,16 @@
       '<div class="qlist">' + cards + '</div>' +
       '<div class="s-sec">직접 물어보기</div>' +
       '<textarea id="qInput" class="q-input" rows="3" maxlength="600" placeholder="' + esc(r.placeholder) + '"></textarea>' +
-      '<div class="ai-row">' +
-        '<a class="btn gem" href="' + AI_URL.gemini + '" target="_blank" rel="noopener" data-ai="gemini">💠 제미나이 열기</a>' +
-        '<a class="btn gpt" href="' + AI_URL.chatgpt + '" target="_blank" rel="noopener" data-ai="chatgpt">🟢 챗GPT 열기</a>' +
+      '<div class="ai-row three">' +
+        '<a class="btn gem" href="' + AI_URL.gemini + '" target="_blank" rel="noopener" data-ai="gemini">💠 제미나이</a>' +
+        '<a class="btn gpt" href="' + AI_URL.chatgpt + '" target="_blank" rel="noopener" data-ai="chatgpt">🟢 챗GPT</a>' +
+        '<a class="btn cue" href="' + AI_URL.cue + '" target="_blank" rel="noopener" data-ai="cue">💙 Cue</a>' +
       '</div>' +
       '<div class="ai-row">' +
         '<button class="btn ghost" type="button" data-copy="kiring">📋 키링용 복사</button>' +
         '<button class="btn ghost" type="button" data-copy="bui">📋 부이용 복사</button>' +
       '</div>' +
-      '<p class="s-note">질문에는 우리 집 정보(어른 2 · 초5 윤 · 초2 봄)가 담겨 있어요. 버튼을 누르면 질문이 자동으로 복사되고, 앱에서 붙여넣기만 하면 돼요.</p>';
+      '<p class="s-note">질문에는 우리 집 정보(어른 2 · 초5 윤 · 초2 봄)가 담겨 있어요. 위 버튼을 누르면 질문이 자동으로 복사되고 앱이 새 창에서 열려요 — 붙여넣기만 하면 돼요.</p>';
   }
 
   function hapingHTML() {
@@ -373,9 +388,8 @@
   function openAI(kind) {
     var text = currentQuestion();
     if (text) copyText(text);
-    toast(kind === 'gemini'
-      ? '질문을 복사했어요! 제미나이에 붙여넣기만 하면 돼요'
-      : '질문을 복사했어요! 챗GPT에 붙여넣기만 하면 돼요');
+    var nm = kind === 'gemini' ? '제미나이' : kind === 'cue' ? 'Cue' : '챗GPT';
+    toast('질문을 복사했어요! ' + nm + '에 붙여넣기만 하면 돼요');
   }
 
   /* ---------------- 토스트 ---------------- */

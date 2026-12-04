@@ -9,38 +9,43 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="AI 비서실">
-<meta name="description" content="은혜님의 AI 전문 비서실 — 식단·공부·글쓰기·검색 질문을 우리 집 맞춤으로 복사해 제미나이·챗GPT로 바로 보내요">
+<meta name="description" content="은혜님의 AI 전문 비서실 — 식단·공부·글쓰기·검색 질문을 우리 집 맞춤으로 복사해 제미나이·챗GPT·Cue로 바로 보내요">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" href="icon-192.png">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-<link rel="stylesheet" href="styles.css?v=4">
+<link rel="stylesheet" href="styles.css?v=5">
 </head>
 <body>
 
 <div class="wrap">
   <div class="stage" id="stage">
-    <img class="bg" src="assets/bg.png" alt="은혜님 AI 전문 비서실" draggable="false">
+    <img class="bg" src="assets/bg.jpg" alt="은혜님 AI 전문 비서실" draggable="false">
 
-    <!-- ===== 뒷전광판 : 오늘 업무 현황 ===== -->
+    <!-- ===== 상단 HUD : 오늘 업무 현황 ===== -->
     <section class="board" id="board" aria-label="오늘 업무 현황판">
-      <div class="b-title">은혜님 AI 비서실 · 오늘 현황</div>
-      <div class="b-chips" id="boardChips">
-        <button class="bchip wait" type="button" data-filter="wait">대기 <b id="cWait">0</b></button>
-        <button class="bchip doing" type="button" data-filter="doing">진행 <b id="cDoing">0</b></button>
-        <button class="bchip done" type="button" data-filter="done">완료 <b id="cDone">0</b></button>
+      <div class="b-top">
+        <div class="b-title">은혜님 AI 비서실 · 오늘 현황</div>
+        <div class="b-chips" id="boardChips">
+          <button class="bchip wait" type="button" data-filter="wait">대기 <b id="cWait">0</b></button>
+          <button class="bchip doing" type="button" data-filter="doing">진행 <b id="cDoing">0</b></button>
+          <button class="bchip done" type="button" data-filter="done">완료 <b id="cDone">0</b></button>
+        </div>
       </div>
-      <input class="b-memo" id="memoInput" type="text" maxlength="60"
-             placeholder="빠른 메모 · 오늘 할 일 한 줄" aria-label="빠른 메모">
-      <button class="b-addbtn" id="boardAdd" type="button">＋ 할 일 추가</button>
+      <div class="b-bot">
+        <input class="b-memo" id="memoInput" type="text" maxlength="60"
+               placeholder="빠른 메모 · 오늘 할 일 한 줄" aria-label="빠른 메모">
+        <button class="b-addbtn" id="boardAdd" type="button" aria-label="할 일 추가">＋ 할 일</button>
+      </div>
     </section>
 
-    <!-- ===== 방 안의 5명 비서 핀 ===== -->
+    <!-- ===== 방 안의 6명 비서 핀 (캐릭터 옆/아래) ===== -->
+    <button class="pin pin-haping" type="button" data-role="haping">💚 하핑 비서실장</button>
     <button class="pin pin-food" type="button" data-role="food">🍳 식단·냉장고</button>
     <button class="pin pin-study" type="button" data-role="study">📚 공부·독서</button>
-    <button class="pin pin-haping" type="button" data-role="haping">💚 하핑 비서실장</button>
-    <button class="pin pin-write" type="button" data-role="write">✍️ 클립·글쓰기</button>
     <button class="pin pin-life" type="button" data-role="life">🔍 생활·검색</button>
+    <button class="pin pin-write" type="button" data-role="write">✍️ 클립·글쓰기</button>
+    <button class="pin pin-cue" type="button" data-role="cue">💙 Cue · 빠른검색</button>
 
   </div>
   <p class="tiphint">비서를 누르면 우리 집 맞춤 질문이 복사돼요</p>
@@ -53,6 +58,7 @@
   <button type="button" data-role="study"><span class="ico">📚</span><span class="lb">공부</span></button>
   <button type="button" data-role="write"><span class="ico">✍️</span><span class="lb">글쓰기</span></button>
   <button type="button" data-role="life"><span class="ico">🔍</span><span class="lb">검색</span></button>
+  <button type="button" data-role="cue"><span class="ico">💙</span><span class="lb">Cue</span></button>
   <button type="button" data-view="chat"><span class="ico">💬</span><span class="lb">톡방</span></button>
   <button type="button" data-role="haping"><span class="ico">💚</span><span class="lb">하핑</span></button>
 </nav>
@@ -133,7 +139,7 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="app.js?v=4"></script>
+<script src="app.js?v=5"></script>
 <script src="font-pref.js?v=1"></script>
 </body>
 </html>
