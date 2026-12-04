@@ -697,32 +697,126 @@
     return '\n\n[최근 대화]\n' + lines.join('\n');
   }
 
+  /* 2026-12 기준 무료 등급에서 살아있는 Flash 계열부터 차례로 시도하고,
+     그래도 안 되면 GET /v1beta/models 로 이 키가 실제 쓸 수 있는 flash 모델을 찾아 다시 시도한다.
+     → 구글이 모델 이름을 바꿔도 404로 막히지 않는다.
+     Gemini 3부터 thinkingBudget은 400이 나므로 thinkingLevel만 쓴다. */
+  var GEMINI_MODELS = ['gemini-3.8-flash', 'gemini-3.6-flash', 'gemini-3.5-flash-lite'];
+  var LS_MODEL = 'ai-center.gemini.model.v1';
+  var modelHit = null;   /* 이번 화면에서 성공한 모델 */
+
+  function genConfigsFor(model, opts) {
+    var base = { maxOutputTokens: 2048 };
+    if (opts && opts.json) base.responseMimeType = 'application/json';
+    var out = [];
+    if (/^gemini-([3-9])/.test(model)) {
+      /* Gemini 3부터는 thinkingBudget 대신 thinkingLevel. 답이 길어지지 않게 LOW */
+      var withT = { maxOutputTokens: 2048, thinkingConfig: { thinkingLevel: 'LOW' } };
+      if (opts && opts.json) withT.responseMimeType = 'application/json';
+      out.push(withT);
+    }
+    out.push(base);   /* 생각 설정이 거절당할 때를 위한 안전판 */
+    return out;
+  }
+
+  function knownModel() {
+    if (modelHit) return modelHit;
+    var saved = lsGet(LS_MODEL);
+    return (saved && /^gemini-[a-z0-9.\-]+$/i.test(saved)) ? saved : '';
+  }
+
+  function rememberModel(m) {
+    modelHit = m;
+    lsSet(LS_MODEL, m);
+  }
+
+  function modelList() {
+    var first = knownModel();
+    var out = first ? [first] : [];
+    GEMINI_MODELS.forEach(function (m) { if (out.indexOf(m) < 0) out.push(m); });
+    return out;
+  }
+
+  async function geminiOnce(model, key, opts) {
+    var cfgs = genConfigsFor(model, opts);
+    var lastErr = null;
+    for (var c = 0; c < cfgs.length; c++) {
+      var res = await geminiPost(model, key, {
+        systemInstruction: { parts: [{ text: opts.system }] },
+        contents: [{ role: 'user', parts: [{ text: opts.prompt }] }],
+        generationConfig: cfgs[c]
+      });
+      if (!res.ok) {
+        var t = await res.text();
+        lastErr = new Error('HTTP ' + res.status + ' ' + t.slice(0, 140));
+        if (res.status === 400 && c < cfgs.length - 1) continue;   /* 설정 문제면 다음 설정으로 */
+        throw lastErr;
+      }
+      var j = await res.json();
+      var cand = (j.candidates || [])[0];
+      var text = (cand && cand.content && cand.content.parts)
+        ? cand.content.parts.map(function (p) { return p.text || ''; }).join('') : '';
+      if (!text.trim()) { lastErr = new Error('EMPTY'); continue; }
+      return text.trim();
+    }
+    throw lastErr || new Error('FAIL');
+  }
+
+  /* GET /v1beta/models — 이 키로 지금 실제 generateContent가 되는 flash 모델을 최신순으로 */
+  async function liveFlashModels(key) {
+    var base = 'https://generativelanguage.googleapis.com/v1beta/models?pageSize=200';
+    var res = null;
+    var out = [];
+    try {
+      res = await fetch(base, { headers: { 'x-goog-api-key': key } });
+      if (res && (res.status === 401 || res.status === 403)) {
+        try { res = await fetch(base + '&key=' + encodeURIComponent(key)); } catch (e) {}
+      }
+    } catch (e) { return out; }
+    if (!res || !res.ok) return out;
+    try {
+      var j = await res.json();
+      (j.models || []).forEach(function (m) {
+        var name = String((m && m.name) || '').replace(/^models\//, '');
+        var how = (m && m.supportedGenerationMethods) || [];
+        if (!name || how.indexOf('generateContent') < 0) return;
+        if (!/flash/i.test(name)) return;
+        if (/(image|tts|live|audio|transcribe|video|omni|embed|robotic|banana|veo|imagen)/i.test(name)) return;
+        if (out.indexOf(name) < 0) out.push(name);
+      });
+    } catch (e) { return out; }
+    function rank(n) {
+      var v = (n.match(/gemini-(\d+(?:\.\d+)?)/) || [])[1];
+      return (v ? parseFloat(v) : 0) * 10 - (/lite/i.test(n) ? 1 : 0) - (/preview|exp/i.test(n) ? 0.5 : 0);
+    }
+    out.sort(function (a, b) { return rank(b) - rank(a); });
+    return out;
+  }
+
   async function callGemini(opts) {
     var key = getKey();
     if (!key) throw new Error('NO_KEY');
-    var models = [
-      { m: 'gemini-2.5-flash', cfg: { temperature: 0.85, maxOutputTokens: 1000, thinkingConfig: { thinkingBudget: 0 }, responseMimeType: opts.json ? 'application/json' : 'text/plain' } },
-      { m: 'gemini-2.0-flash', cfg: { temperature: 0.85, maxOutputTokens: 1000, responseMimeType: opts.json ? 'application/json' : 'text/plain' } }
-    ];
     var lastErr = null;
-    for (var i = 0; i < models.length; i++) {
+    var tried = [];
+    var list = modelList();
+    for (var i = 0; i < list.length; i++) {
+      tried.push(list[i]);
       try {
-        var res = await geminiPost(models[i].m, key, {
-          systemInstruction: { parts: [{ text: opts.system }] },
-          contents: [{ role: 'user', parts: [{ text: opts.prompt }] }],
-          generationConfig: models[i].cfg
-        });
-        if (!res.ok) {
-          var t = await res.text();
-          throw new Error('HTTP ' + res.status + ' ' + t.slice(0, 140));
-        }
-        var j = await res.json();
-        var cand = (j.candidates || [])[0];
-        var text = (cand && cand.content && cand.content.parts)
-          ? cand.content.parts.map(function (p) { return p.text || ''; }).join('') : '';
-        if (!text.trim()) throw new Error('EMPTY');
-        return text.trim();
+        var ok = await geminiOnce(list[i], key, opts);
+        rememberModel(list[i]);
+        return ok;
       } catch (e) { lastErr = e; }
+    }
+    /* 전부 실패 → 살아있는 모델을 구글에 직접 물어보고 한 번 더 */
+    var live = await liveFlashModels(key);
+    for (var k = 0; k < live.length && k < 4; k++) {
+      if (tried.indexOf(live[k]) >= 0) continue;
+      tried.push(live[k]);
+      try {
+        var ok2 = await geminiOnce(live[k], key, opts);
+        rememberModel(live[k]);
+        return ok2;
+      } catch (e2) { lastErr = e2; }
     }
     throw lastErr || new Error('FAIL');
   }
@@ -740,6 +834,7 @@
     if (s === 'NO_KEY') return 'no-key';
     if (/HTTP 400|HTTP 403|API key|API_KEY/.test(s)) return '🔑 API 키가 올바르지 않은 것 같아요. 오른쪽 위 ⚙️ API 키에서 다시 확인해 주세요.';
     if (/HTTP 429/.test(s)) return '⏳ 오늘 무료 사용량을 다 썼어요. 조금 뒤에 다시 해 보거나, 아래 질문 복사로 제미나이를 열어 주세요.';
+    if (/HTTP 404/.test(s)) return '🧩 모델 이름이 바뀐 것 같아요. 잠시 뒤 다시 보내면 새 모델을 찾아 대답해요.';
     if (/EMPTY/.test(s)) return '🤔 답이 비어서 왔어요. 다시 한 번 보내 주세요.';
     return '😢 지금은 대답을 못 들었어요. 잠시 뒤 다시 해 보세요. (' + s.slice(0, 60) + ')';
   }
@@ -868,18 +963,41 @@
     return res;
   }
 
-  async function testKey(key) {
-    var models = ['gemini-2.5-flash', 'gemini-2.0-flash'];
+  async function probeModel(model, key) {
+    var cfgs = genConfigsFor(model, null);
     var lastErr = null;
-    for (var i = 0; i < models.length; i++) {
+    for (var c = 0; c < cfgs.length; c++) {
+      var res = await geminiPost(model, key, {
+        contents: [{ role: 'user', parts: [{ text: '안녕' }] }],
+        generationConfig: cfgs[c]
+      });
+      if (res.ok) return;
+      var t = await res.text();
+      lastErr = new Error('HTTP ' + res.status + ' ' + t.slice(0, 120));
+      if (!(res.status === 400 && c < cfgs.length - 1)) throw lastErr;
+    }
+    throw lastErr || new Error('FAIL');
+  }
+
+  async function testKey(key) {
+    var lastErr = null;
+    var list = modelList();
+    for (var i = 0; i < list.length; i++) {
       try {
-        var res = await geminiPost(models[i], key, { contents: [{ role: 'user', parts: [{ text: '안녕' }] }], generationConfig: { maxOutputTokens: 20 } });
-        if (!res.ok) {
-          var t = await res.text();
-          throw new Error('HTTP ' + res.status + ' ' + t.slice(0, 120));
-        }
-        return models[i];
+        await probeModel(list[i], key);
+        rememberModel(list[i]);
+        return list[i];
       } catch (e) { lastErr = e; }
+    }
+    /* 모델이 다 사라졌으면 실제 살아있는 모델을 받아 다시 */
+    var live = await liveFlashModels(key);
+    for (var k = 0; k < live.length && k < 4; k++) {
+      if (list.indexOf(live[k]) >= 0) continue;
+      try {
+        await probeModel(live[k], key);
+        rememberModel(live[k]);
+        return live[k];
+      } catch (e2) { lastErr = e2; }
     }
     throw lastErr || new Error('FAIL');
   }

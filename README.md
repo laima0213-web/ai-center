@@ -31,7 +31,7 @@
 1. 오른쪽 위 `⚙️ API 키` → [aistudio.google.com/apikey](https://aistudio.google.com/apikey) 에서 만든 무료 키(`AIza…`)를 붙여넣고 저장
 2. 독바 `💬 톡방`에서 담당 비서(전체·식단·공부·글쓰기·검색)를 고르고 물어보면 답이 온다
 3. `수다모드 ON` + `전체(회의)`면 질문에 맞는 담당 비서가 답하고 다른 비서 1~2명이 짧게 거든다(한 번의 호출로 JSON 응답)
-4. 모델은 `gemini-2.5-flash` → 실패하면 `gemini-2.0-flash` 로 자동 폴백
+4. 모델은 `gemini-3.8-flash` → `gemini-3.6-flash` → `gemini-3.5-flash-lite` 순서로 자동 폴백하고, 전부 안 되면 `GET /v1beta/models`로 이 키에서 실제 쓸 수 있는 flash 모델을 찾아 다시 시도한다(2026-12 기준, 구글이 모델 이름을 바꿔도 404로 막히지 않음). 성공한 모델은 `localStorage` `ai-center.gemini.model.v1`에 기억해 다음부터 먼저 쓴다
 
 키가 없어도 앱은 그대로 쓸 수 있다 — 질문 복사 + 제미나이/챗GPT 열기, 키가 없으면 톡방에 안내 배너가 뜬다.
 
@@ -42,7 +42,7 @@ index.html      화면
 styles.css      디자인 (온글잎 류뚱체 120%)
 app.js          현황판·시트·질문 복사·할 일·톡방(Gemini)
 manifest.json   PWA 설정
-sw.js           오프라인 캐시 (ai-center-v5)
+sw.js           오프라인 캐시 (ai-center-v7)
 assets/bg.jpg   방 배경 그림(9:16 아이소메트릭 오피스)
 assets/Ownglyph_ryuttung-Rg.woff2   글씨체(오프라인용, CDN 대체)
 icon-*.png      홈 화면 아이콘
@@ -50,7 +50,7 @@ icon-*.png      홈 화면 아이콘
 
 ## 고칠 때
 
-`styles.css`·`app.js`를 고친 뒤 `?v=` 숫자를 올려 주세요. 서비스워커 캐시는 `ai-center-v5`처럼 함께 올립니다.
+`styles.css`·`app.js`를 고친 뒤 `?v=` 숫자를 올려 주세요. 서비스워커 캐시는 `ai-center-v7`처럼 함께 올립니다.
 
 ## Cue 주소 메모 (2026-12-04)
 
