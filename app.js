@@ -707,14 +707,10 @@
     var lastErr = null;
     for (var i = 0; i < models.length; i++) {
       try {
-        var res = await fetch('https://generativelanguage.googleapis.com/v1beta/models/' + models[i].m + ':generateContent?key=' + encodeURIComponent(key), {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            systemInstruction: { parts: [{ text: opts.system }] },
-            contents: [{ role: 'user', parts: [{ text: opts.prompt }] }],
-            generationConfig: models[i].cfg
-          })
+        var res = await geminiPost(models[i].m, key, {
+          systemInstruction: { parts: [{ text: opts.system }] },
+          contents: [{ role: 'user', parts: [{ text: opts.prompt }] }],
+          generationConfig: models[i].cfg
         });
         if (!res.ok) {
           var t = await res.text();
@@ -846,16 +842,38 @@
     s.className = 'kstate' + (cls ? ' ' + cls : '');
   }
 
+  /* 키는 x-goog-api-key 헤더로 보내요 (AQ. 새 키·AIza 키 둘 다 통함).
+     헤더 쪽이 401/403이거나 막혀 오면 ?key= 로 한 번 더 시도해요. */
+  async function geminiPost(model, key, payload) {
+    var url = 'https://generativelanguage.googleapis.com/v1beta/models/' + model + ':generateContent';
+    var body = JSON.stringify(payload);
+    var res = null;
+    try {
+      res = await fetch(url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key },
+        body: body
+      });
+    } catch (e) { res = null; }
+    if (res && res.ok) return res;
+    if (res && res.status !== 401 && res.status !== 403) return res;
+    try {
+      var res2 = await fetch(url + '?key=' + encodeURIComponent(key), {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: body
+      });
+      if (res2.ok || !res) return res2;
+    } catch (e) {}
+    return res;
+  }
+
   async function testKey(key) {
     var models = ['gemini-2.5-flash', 'gemini-2.0-flash'];
     var lastErr = null;
     for (var i = 0; i < models.length; i++) {
       try {
-        var res = await fetch('https://generativelanguage.googleapis.com/v1beta/models/' + models[i] + ':generateContent?key=' + encodeURIComponent(key), {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ contents: [{ role: 'user', parts: [{ text: '안녕' }] }], generationConfig: { maxOutputTokens: 20 } })
-        });
+        var res = await geminiPost(models[i], key, { contents: [{ role: 'user', parts: [{ text: '안녕' }] }], generationConfig: { maxOutputTokens: 20 } });
         if (!res.ok) {
           var t = await res.text();
           throw new Error('HTTP ' + res.status + ' ' + t.slice(0, 120));
