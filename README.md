@@ -42,7 +42,7 @@ index.html      화면
 styles.css      디자인 (온글잎 류뚱체 120%)
 app.js          현황판·시트·질문 복사·할 일·톡방(Gemini)
 manifest.json   PWA 설정
-sw.js           오프라인 캐시 (ai-center-v7)
+sw.js           오프라인 캐시 (ai-center-v8)
 assets/bg.jpg   방 배경 그림(9:16 아이소메트릭 오피스)
 assets/Ownglyph_ryuttung-Rg.woff2   글씨체(오프라인용, CDN 대체)
 icon-*.png      홈 화면 아이콘
@@ -50,7 +50,7 @@ icon-*.png      홈 화면 아이콘
 
 ## 고칠 때
 
-`styles.css`·`app.js`를 고친 뒤 `?v=` 숫자를 올려 주세요. 서비스워커 캐시는 `ai-center-v7`처럼 함께 올립니다.
+`styles.css`·`app.js`를 고친 뒤 `?v=` 숫자를 올려 주세요. 서비스워커 캐시는 `ai-center-v8`처럼 함께 올립니다.
 
 ## Cue 주소 메모 (2026-12-04)
 

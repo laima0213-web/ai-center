@@ -15,7 +15,7 @@
       tint: '#e8f7f0'
     },
     food: {
-      emoji: '🍳', name: '식단·냉장고 비서', role: '4인 가족 저녁 메뉴 · 냉장고 파먹기',
+      emoji: '💛', name: '키링', role: '식단·냉장고 비서 · 4인 가족 저녁 메뉴',
       tint: '#fff4dd', accent: '#b07d13',
       placeholder: '예) 냉장고에 남은 재료로 내일 저녁 뭐 해 먹지?',
       presets: [
@@ -28,7 +28,7 @@
       ]
     },
     study: {
-      emoji: '📚', name: '공부·독서 비서', role: '초5 윤이 · 초2 봄이 눈높이 설명',
+      emoji: '🧡', name: '제미나이', role: '공부·독서 비서 · 초5 윤 · 초2 봄 눈높이',
       tint: '#fff0e2', accent: '#b4661d',
       placeholder: '예) 초5가 분수를 어려워해. 어떻게 설명해 주면 좋을까?',
       presets: [
@@ -41,7 +41,7 @@
       ]
     },
     write: {
-      emoji: '✍️', name: '클립·글쓰기 비서', role: '오늘클립 해시태그 · 체험단 리뷰 문구',
+      emoji: '💜', name: '챗GPT', role: '클립·글쓰기 비서 · 오늘클립 해시태그·리뷰',
       tint: '#f5eefc', accent: '#6b3fa0',
       placeholder: '예) 이번 주 오늘클립 영상 소개 문구 다듬어 줘',
       presets: [
@@ -54,7 +54,7 @@
       ]
     },
     life: {
-      emoji: '🔍', name: '생활·검색 비서', role: '생활·건강·상식 빠른 확인',
+      emoji: '🩵', name: '부이 (Vooy)', role: '생활·검색 비서 · 생활·건강·상식',
       tint: '#e9f5ff', accent: '#1e6b96',
       placeholder: '예) 아이 해열제 교차 복용 간격 알려 줘',
       presets: [
@@ -67,7 +67,7 @@
       ]
     },
     cue: {
-      emoji: '💙', name: 'Cue · 빠른검색 비서', role: '실시간 검색 · 장소 · 최저가 · 예약 연결',
+      emoji: '💙', name: 'Cue', role: '빠른검색 비서 · 장소·최저가·예약',
       tint: '#e6efff', accent: '#1d4ed8',
       placeholder: '예) 양산에서 주말에 애들 데리고 갈 실내 체험 3곳 찾아줘',
       presets: [
@@ -246,7 +246,7 @@
     }).join('');
 
     return '' +
-      '<div class="hero"><p>어려운 일·우리 앱 수정은 <b>채팅으로 하핑이에게</b> 그대로 말해 주세요. 가벼운 질문은 다른 네 비서에게 맡기면 돼요.</p></div>' +
+      '<div class="hero"><p>어려운 일·우리 앱 수정은 <b>채팅으로 하핑이에게</b> 그대로 말해 주세요. 가벼운 질문은 키링·제미나이·부이·챗GPT·Cue에게 맡기면 돼요.</p></div>' +
       '<div class="s-sec">오늘 할 일 <span class="s-hint" id="taskCount"></span></div>' +
       '<div class="fchips" id="fchips"></div>' +
       '<div id="taskList"></div>' +
@@ -542,17 +542,22 @@
   /* ---------- 비서들 ---------- */
   var HOUSE = '은혜님은 경남 양산시 동면에 살고, 남편 명성님과 딸 윤(초5)·봄(초2) 네 식구다. 은혜님은 영양사이며 지금 육아휴직 중이다. 위가 약해서 맵고 자극적인 음식은 피한다. 가성비와 혜택을 챙기는 편이다.';
 
+  /* 다섯 AI 비서 — 서로를 동료로 알고 함께 수다·회의한다 */
+  var TEAM = '너는 은혜님의 다섯 AI 비서 팀 중 한 명이다. 팀은 키링(식단·냉장고), 제미나이(공부·독서), 부이(Vooy, 생활·건강·검색), 챗GPT(클립·글쓰기·리뷰), Cue(큐이, 실시간 검색·장소·최저가·예약) 이다. 너는 자기 분야에 충실하되, 다른 비서들도 같은 팀 동료로 알고 자연스럽게 부른다.';
+
   var PEOPLE = {
-    food:  { emoji: '🍳', name: '식단·냉장고 비서',
-      sys: '너는 이 집의 식단·냉장고 담당 비서다. 저녁 메뉴, 냉장고 재료로 만드는 요리, 장보기 목록을 제안한다. 재료와 분량을 구체적으로, 초등 아이 둘도 먹을 수 있게. 답은 3문장이나 짧은 목록으로.' },
-    study: { emoji: '📚', name: '공부·독서 비서',
-      sys: '너는 초5 윤·초2 봄의 공부·독서 담당 비서다. 아이 눈높이로 설명하고 독후감·숙제를 돕는다. 어려운 말은 쉽게 풀어서, 아이에게 말하듯 다정하게. 답은 3문장이나 짧은 목록으로.' },
-    write: { emoji: '✍️', name: '클립·글쓰기 비서',
-      sys: '너는 네이버 클립·체험단 리뷰 글쓰기 담당 비서다. 해시태그, 소개 문구, 리뷰 초안을 자연스러운 한국어로 쓴다. 과장 없이 담백하게, 광고 냄새 나지 않게. 답은 바로 붙여 쓸 수 있는 형태로.' },
-    life:  { emoji: '🔍', name: '생활·검색 비서',
-      sys: '너는 생활·건강·상식 빠른 확인 담당 비서다. 핵심만 짧게, 근거를 한 줄 덧붙인다. 위험할 수 있는 증상이면 병원에 가라고 분명히 말한다. 답은 3문장 이내로.' }
+    food:  { emoji: '💛', name: '키링',
+      sys: '너는 키링, 이 집의 식단·냉장고 담당 비서다. 저녁 메뉴, 냉장고 재료로 만드는 요리, 장보기 목록을 제안한다. 재료와 분량을 구체적으로, 초등 아이 둘도 먹을 수 있게. 답은 3문장이나 짧은 목록으로.' },
+    study: { emoji: '🧡', name: '제미나이',
+      sys: '너는 제미나이, 초5 윤·초2 봄의 공부·독서 담당 비서다. 아이 눈높이로 설명하고 독후감·숙제를 돕는다. 어려운 말은 쉽게 풀어서, 아이에게 말하듯 다정하게. 답은 3문장이나 짧은 목록으로.' },
+    write: { emoji: '💜', name: '챗GPT',
+      sys: '너는 챗GPT, 네이버 클립·체험단 리뷰·글쓰기 담당 비서다. 해시태그, 소개 문구, 리뷰 초안을 자연스러운 한국어로 쓴다. 과장 없이 담백하게, 광고 냄새 나지 않게. 답은 바로 붙여 쓸 수 있는 형태로.' },
+    life:  { emoji: '🩵', name: '부이',
+      sys: '너는 부이(Vooy), 생활·건강·상식 빠른 확인 담당 비서다. 핵심만 짧게, 근거를 한 줄 덧붙인다. 위험할 수 있는 증상이면 병원에 가라고 분명히 말한다. 답은 3문장 이내로.' },
+    cue:   { emoji: '💙', name: 'Cue',
+      sys: '너는 Cue(큐이), 실시간 검색·장소·최저가·예약 담당 비서다. 지금 문을 열었는지, 얼마인지, 어디 있는지처럼 최신 정보가 필요한 질문에 짧게 답한다. 확인되지 않은 정보는 모른다고 말한다. 답은 3문장 이내로.' }
   };
-  var ORDER = ['food', 'study', 'write', 'life'];
+  var ORDER = ['food', 'study', 'write', 'life', 'cue'];
 
   /* ---------- 저장 ---------- */
   var msgs = [];
@@ -826,6 +831,7 @@
     if (/저녁|메뉴|요리|레시피|냉장고|장보기|반찬|식단|음식|밥|간식|재료/.test(s)) return 'food';
     if (/숙제|독후감|공부|시험|수학|과학|영어|문제|책|읽|설명해|학습/.test(s)) return 'study';
     if (/클립|해시태그|리뷰|글|문구|블로그|캡션|카피|쓰기/.test(s)) return 'write';
+    if (/검색|영업|최저가|가격|얼마|어디|예약|주차|배송|실시간|찾아|위치|지도|오늘.*가능/.test(s)) return 'cue';
     return 'life';
   }
 
@@ -873,7 +879,7 @@
     try {
       if (meeting) {
         showTyping('food');
-        var sys = HOUSE + '\n\n너는 은혜님의 비서 팀 회의를 진행한다. 질문을 읽고 가장 잘 맞는 담당 비서를 main(식단 food / 공부 study / 글쓰기 write / 생활 life)으로 고른 뒤, 담당 비서가 2~4문장으로 답하고 다른 비서 1~2명이 자기 분야에서 한 문장씩 거든다. 말투는 다정하고 짧게, 이모지는 문장당 하나까지. 반드시 아래 JSON만 출력한다.\n{"main":"food","replies":[{"role":"food","text":"..."},{"role":"study","text":"..."}]}' + buildContext();
+        var sys = HOUSE + '\n\n' + TEAM + '\n\n너는 다섯 비서(키링=식단 food, 제미나이=공부 study, 챗GPT=글쓰기 write, 부이=생활 life, Cue(큐이)=실시간 검색 cue)의 회의를 진행한다. 질문을 읽고 가장 잘 맞는 담당 비서를 main으로 고른 뒤, 담당 비서가 2~4문장으로 답하고 다른 비서 1~2명이 자기 분야에서 한 문장씩 거든다. 말투는 다정하고 짧게, 이모지는 문장당 하나까지. 반드시 아래 JSON만 출력한다.\n{"main":"food","replies":[{"role":"food","text":"..."},{"role":"cue","text":"..."}]}' + buildContext();
         var raw = await callGemini({ system: sys, prompt: text, json: true });
         var data = null;
         try { data = JSON.parse(raw); } catch (e) {
@@ -898,7 +904,7 @@
       } else {
         showTyping(target);
         var p = PEOPLE[target] || PEOPLE.life;
-        var sys2 = HOUSE + '\n\n' + p.sys + '\n존댓말로, 이모지는 하나까지.' + buildContext();
+        var sys2 = HOUSE + '\n\n' + TEAM + '\n\n' + p.sys + '\n존댓말로, 이모지는 하나까지.' + buildContext();
         var out = await callGemini({ system: sys2, prompt: text, json: false });
         removeTyping();
         addMsg(target, out);

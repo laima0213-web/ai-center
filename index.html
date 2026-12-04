@@ -14,7 +14,7 @@
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" href="icon-192.png">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-<link rel="stylesheet" href="styles.css?v=5">
+<link rel="stylesheet" href="styles.css?v=6">
 </head>
 <body>
 
@@ -39,13 +39,13 @@
       </div>
     </section>
 
-    <!-- ===== 방 안의 6명 비서 핀 (캐릭터 옆/아래) ===== -->
+    <!-- ===== 방 안의 6명 비서 핀 (AI 이름) ===== -->
     <button class="pin pin-haping" type="button" data-role="haping">💚 하핑 비서실장</button>
-    <button class="pin pin-food" type="button" data-role="food">🍳 식단·냉장고</button>
-    <button class="pin pin-study" type="button" data-role="study">📚 공부·독서</button>
-    <button class="pin pin-life" type="button" data-role="life">🔍 생활·검색</button>
-    <button class="pin pin-write" type="button" data-role="write">✍️ 클립·글쓰기</button>
-    <button class="pin pin-cue" type="button" data-role="cue">💙 Cue · 빠른검색</button>
+    <button class="pin pin-food" type="button" data-role="food">💛 키링</button>
+    <button class="pin pin-study" type="button" data-role="study">🧡 제미나이</button>
+    <button class="pin pin-life" type="button" data-role="life">🩵 부이(Vooy)</button>
+    <button class="pin pin-write" type="button" data-role="write">💜 챗GPT</button>
+    <button class="pin pin-cue" type="button" data-role="cue">💙 Cue</button>
 
   </div>
   <p class="tiphint">비서를 누르면 우리 집 맞춤 질문이 복사돼요</p>
@@ -54,10 +54,10 @@
 <!-- ===== 하단 한글 독바 ===== -->
 <nav class="dock" id="dock" aria-label="비서실 메뉴">
   <button class="on" type="button" data-role="home"><span class="ico">🏠</span><span class="lb">홈</span></button>
-  <button type="button" data-role="food"><span class="ico">🍳</span><span class="lb">식단</span></button>
-  <button type="button" data-role="study"><span class="ico">📚</span><span class="lb">공부</span></button>
-  <button type="button" data-role="write"><span class="ico">✍️</span><span class="lb">글쓰기</span></button>
-  <button type="button" data-role="life"><span class="ico">🔍</span><span class="lb">검색</span></button>
+  <button type="button" data-role="food"><span class="ico">💛</span><span class="lb">키링</span></button>
+  <button type="button" data-role="study"><span class="ico">🧡</span><span class="lb">제미나이</span></button>
+  <button type="button" data-role="write"><span class="ico">💜</span><span class="lb">챗GPT</span></button>
+  <button type="button" data-role="life"><span class="ico">🩵</span><span class="lb">부이</span></button>
   <button type="button" data-role="cue"><span class="ico">💙</span><span class="lb">Cue</span></button>
   <button type="button" data-view="chat"><span class="ico">💬</span><span class="lb">톡방</span></button>
   <button type="button" data-role="haping"><span class="ico">💚</span><span class="lb">하핑</span></button>
@@ -69,7 +69,7 @@
     <button class="c-back" id="chatClose" type="button" aria-label="홈으로">←</button>
     <div class="c-title">
       <b>💬 비서 톡방</b>
-      <span id="chatSub">네 비서에게 바로 물어보세요</span>
+      <span id="chatSub">다섯 비서에게 바로 물어보세요</span>
     </div>
     <button class="c-key" id="keyBtn" type="button">⚙️ API 키</button>
   </header>
@@ -81,10 +81,11 @@
 
   <div class="c-roles" id="roleChips">
     <button class="rc on" type="button" data-who="all">전체<span>(회의)</span></button>
-    <button class="rc food" type="button" data-who="food">🍳 식단</button>
-    <button class="rc study" type="button" data-who="study">📚 공부</button>
-    <button class="rc write" type="button" data-who="write">✍️ 글쓰기</button>
-    <button class="rc life" type="button" data-who="life">🔍 검색</button>
+    <button class="rc food" type="button" data-who="food">💛 키링</button>
+    <button class="rc study" type="button" data-who="study">🧡 제미나이</button>
+    <button class="rc life" type="button" data-who="life">🩵 부이</button>
+    <button class="rc write" type="button" data-who="write">💜 챗GPT</button>
+    <button class="rc cue" type="button" data-who="cue">💙 Cue</button>
   </div>
 
   <div class="c-mode">
@@ -139,7 +140,7 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="app.js?v=7"></script>
+<script src="app.js?v=8"></script>
 <script src="font-pref.js?v=1"></script>
 </body>
 </html>
